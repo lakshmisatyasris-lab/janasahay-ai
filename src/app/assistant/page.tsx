@@ -10,6 +10,7 @@ type Message = {
 
 export default function AssistantPage() {
   const [question, setQuestion] = useState("");
+  const [language, setLanguage] = useState("English");
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -35,9 +36,9 @@ export default function AssistantPage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          message,
-          language: "English",
-        }),
+  message,
+  language: language,
+}),
       });
 
       const data = await response.json();
@@ -133,6 +134,28 @@ export default function AssistantPage() {
           )}
 
           <div className="mt-6">
+
+<div className="mb-5">
+  <label
+    htmlFor="language"
+    className="mb-2 block text-sm font-medium text-slate-700"
+  >
+    Choose your language
+  </label>
+
+  <select
+    id="language"
+    value={language}
+    onChange={(event) => setLanguage(event.target.value)}
+    className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm outline-none focus:border-blue-500"
+  >
+    <option value="English">🇬🇧 English</option>
+    <option value="Telugu">🇮🇳 తెలుగు (Telugu)</option>
+    <option value="Hindi">🇮🇳 हिन्दी (Hindi)</option>
+    <option value="Tamil">🇮🇳 தமிழ் (Tamil)</option>
+  </select>
+</div>
+
             <label
               htmlFor="question"
               className="mb-2 block text-sm font-medium text-slate-700"
